@@ -5,6 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: lawless-extract-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -35,5 +39,6 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "Add extracted Lawless game source"
+            git pull --rebase origin main
             git push
           fi
