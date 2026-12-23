@@ -1,0 +1,1 @@
+The application source is extracted from the project ZIP by the GitHub Actions workflow.
